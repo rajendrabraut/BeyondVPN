@@ -1,0 +1,8 @@
+# Keeps the pinned GitHub Actions current: each update PR moves the commit SHA and its version comment together.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule: { interval: monthly }
+    groups:
+      actions: { patterns: ["*"] }
