@@ -1,4 +1,4 @@
-# Keeps the pinned GitHub Actions current: each update PR moves the commit SHA and its version comment together.
+# Dependabot: pinned GitHub Actions monthly; app dependencies weekly, minor and patch updates grouped into one PR per ecosystem.
 version: 2
 updates:
   - package-ecosystem: github-actions
@@ -6,3 +6,63 @@ updates:
     schedule: { interval: monthly }
     groups:
       actions: { patterns: ["*"] }
+  - package-ecosystem: nuget
+    directories:
+      - "/legacy/dotnet/VpnApp.WinForms"
+      - "/legacy/dotnet/VpnCli"
+      - "/legacy/dotnet/VpnCore"
+      - "/legacy/dotnet/VpnRelay"
+      - "/legacy/dotnet/VpnServer.Linux"
+      - "/legacy/forticlone/backend/VpnServer"
+    schedule: { interval: weekly }
+    open-pull-requests-limit: 5
+    groups:
+      nuget-minor-and-patch:
+        update-types: ["minor", "patch"]
+  - package-ecosystem: npm
+    directories:
+      - "/clients/desktop"
+      - "/clients/extension"
+      - "/clients/web"
+      - "/legacy/forticlone/frontend/desktop"
+      - "/legacy/forticlone/frontend/mobile"
+      - "/legacy/forticlone/frontend/web"
+    schedule: { interval: weekly }
+    open-pull-requests-limit: 5
+    groups:
+      npm-minor-and-patch:
+        update-types: ["minor", "patch"]
+  - package-ecosystem: docker
+    directories:
+      - "/control-plane"
+      - "/core"
+    schedule: { interval: weekly }
+    open-pull-requests-limit: 5
+    groups:
+      docker-minor-and-patch:
+        update-types: ["minor", "patch"]
+  - package-ecosystem: pip
+    directories:
+      - "/control-plane"
+    schedule: { interval: weekly }
+    open-pull-requests-limit: 5
+    groups:
+      pip-minor-and-patch:
+        update-types: ["minor", "patch"]
+  - package-ecosystem: cargo
+    directories:
+      - "/core"
+    schedule: { interval: weekly }
+    open-pull-requests-limit: 5
+    groups:
+      cargo-minor-and-patch:
+        update-types: ["minor", "patch"]
+  - package-ecosystem: gradle
+    directories:
+      - "/clients/android"
+      - "/legacy/forticlone/frontend/mobile/android"
+    schedule: { interval: weekly }
+    open-pull-requests-limit: 5
+    groups:
+      gradle-minor-and-patch:
+        update-types: ["minor", "patch"]
